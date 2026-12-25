@@ -8,6 +8,8 @@ All measurements are generated locally. There are no real telescope observations
 
 <img src="docs/images/observatory-blind.png" width="800" alt="Blind investigation view of a fictional luminous target beside its measured 20-day light curve; no planet or ideal model is shown." />
 
+- **DEV Tutorial:** [How Do You Find an Invisible Planet? Building an Exoplanet Transit Laboratory with Codex](https://dev.to/minervarose/how-do-you-find-an-invisible-planet-building-an-exoplanet-transit-laboratory-with-codex-j0g)
+
 ## Try the laboratory
 
 Requirements: Node.js **20.19 or later within the 20.x series, or 22.12 or later**, with npm and a modern browser (matching the Vite 8.4.6 engine requirement in the dependency lockfile). From the repository root:
