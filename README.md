@@ -8,7 +8,7 @@ All measurements are generated locally. There are no real telescope observations
 
 
 - **DEV Tutorial:** [How Do You Find an Invisible Planet? Building an Exoplanet Transit Laboratory with Codex](https://dev.to/minervarose/how-do-you-find-an-invisible-planet-building-an-exoplanet-transit-laboratory-with-codex-j0g)
-- 
+
 
 <img src="docs/images/observatory-blind.png" width="800" alt="Blind investigation view of a fictional luminous target beside its measured 20-day light curve; no planet or ideal model is shown." />
 
