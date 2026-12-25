@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#17132B" />
+    <meta name="description" content="Explore how an unseen planet changes a synthetic star's light curve." />
+    <title>The Invisible Worlds Observatory</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="masthead">
+        <div class="identity">
+          <div class="brand-symbol" aria-hidden="true"><span></span></div>
+          <div class="brand-copy">MINERVAROSE <span>CODEX LABS</span><small id="mission-mode">MISSION 03 / EXPLORATION</small></div>
+        </div>
+        <div class="data-label"><span class="label-dot" aria-hidden="true"></span> SYNTHETIC OBSERVATION <span class="label-separator">/</span> NO LIVE DATA</div>
+      </header>
+
+      <main>
+        <div class="intro">
+          <div>
+            <p class="eyebrow">A laboratory for unseen worlds</p>
+            <h1>The Invisible Worlds <em>Observatory</em></h1>
+            <p class="intro-copy" id="intro-copy">An unseen world leaves a signature in starlight. Change its properties and watch the evidence emerge.</p>
+          </div>
+          <div class="intro-orbit" aria-hidden="true"><span></span></div>
+        </div>
+        <a class="mobile-jump" id="jump-work" href="#workbench">Jump to controls ↓</a>
+
+        <section class="instrument" aria-label="Interactive transit observatory">
+          <div class="instrument-topline"><span id="deck-label">OBSERVATION DECK <b>/</b> KNOWN SYSTEM</span><div class="mode-switch" role="group" aria-label="Observatory mode"><button type="button" class="mode-button active" data-mode="explore" aria-pressed="true">Explore</button><button type="button" class="mode-button" data-mode="investigate" aria-pressed="false">Investigate</button></div></div>
+          <div class="primary-grid" id="observations">
+            <section class="scene-panel" aria-labelledby="scene-title">
+              <div class="panel-heading">
+                <div><p class="panel-kicker" id="scene-kicker">01 / THE SYSTEM</p><h2 id="scene-title">A world in silhouette</h2></div>
+                <span class="panel-tag" id="scene-tag">SCHEMATIC VIEW</span>
+              </div>
+              <div class="scene-stage">
+                <canvas id="scene-canvas" aria-hidden="true"></canvas>
+                <div class="scene-coordinate scene-coordinate-left">SKY PLANE</div>
+                <div class="scene-coordinate scene-coordinate-right">LINE OF SIGHT ↘</div>
+              </div>
+              <div class="scene-readouts" id="scene-readouts">
+                <div><span class="readout-label">ORBIT POSITION</span><strong id="position-value">—</strong></div>
+                <div><span class="readout-label">IDEAL FLUX NOW</span><strong id="ideal-now">—</strong></div>
+              </div>
+              <div class="blind-scene-readout" id="blind-scene-readout" hidden><span class="readout-label">TARGET MR-003</span><strong>Observation only</strong><span>Its source is unknown until you reveal the simulated system.</span></div>
+              <p class="scene-note" id="scene-description">Illustrative glow and texture; disc sizes and projected separation follow the model. The star is uniformly bright in the calculation.</p>
+            </section>
+
+            <section class="plot-panel" aria-labelledby="plot-title">
+              <div class="panel-heading plot-heading">
+                <div><p class="panel-kicker">02 / THE EVIDENCE</p><h2 id="plot-title">Light curve</h2></div>
+                <div class="view-switch" role="group" aria-label="Plot time range">
+                  <button type="button" class="view-button active" data-view="focus" aria-pressed="true">24 h focus</button>
+                  <button type="button" class="view-button" data-view="full" aria-pressed="false">20 d full</button>
+                </div>
+              </div>
+              <div class="legend" aria-label="Plot legend"><span><i class="legend-measured"></i> Measured samples</span><span id="ideal-legend"><i class="legend-ideal"></i> Ideal model</span><span><i class="legend-cursor"></i> Selected time</span></div>
+              <div class="plot-area">
+                <span class="y-title">Normalized flux</span>
+                <canvas id="plot-canvas" role="img" aria-label="Light curve of normalized flux over observation time"></canvas>
+              </div>
+              <div class="plot-axis-title">Observation time <span>(days)</span></div>
+              <div class="plot-readouts">
+                <div><span class="readout-label">SELECTED TIME</span><strong id="time-value">—</strong></div>
+                <div><span class="readout-label">NEAREST 10 MIN SAMPLE <span id="sample-time">—</span></span><strong id="measured-value">—</strong></div>
+              </div>
+              <p class="plot-note" id="plot-note">Flux 1.0000 is the unobscured baseline. Measurements include seeded Gaussian noise and may rise above it.</p>
+            </section>
+          </div>
+
+          <section class="controls" id="workbench" aria-label="Observation controls and investigation">
+            <div class="controls-heading" id="explore-heading"><div><p class="panel-kicker">03 / SHAPE THE SIGNAL</p><h2 id="controls-title">Instrument controls</h2></div><button type="button" id="reset-button" class="reset-button">↺ <span>Reset defaults</span></button></div>
+            <div class="control-grid" id="explore-control-grid">
+              <div class="control-block">
+                <div class="control-head"><label for="radius-input">Planet / star radius</label><output id="radius-output" for="radius-input">0.10</output></div>
+                <input id="radius-input" type="range" min="0.03" max="0.20" step="0.005" value="0.10" />
+                <div class="range-ends"><span>0.03</span><span>0.20</span></div>
+                <p class="control-explain">Model central depth <strong id="depth-value">1.00%</strong> <span id="depth-ppm">(10,000 ppm)</span></p>
+              </div>
+              <div class="control-block">
+                <div class="control-head"><label for="period-input">Orbital period</label><output id="period-output" for="period-input">4.0 d</output></div>
+                <input id="period-input" type="range" min="2" max="8" step="0.1" value="4" />
+                <div class="range-ends"><span>2 days</span><span>8 days</span></div>
+                <p class="control-explain">Time between central transits</p>
+              </div>
+              <div class="control-block">
+                <div class="control-head"><label for="noise-input">Photometric noise</label><output id="noise-output" for="noise-input">1,000 ppm</output></div>
+                <input id="noise-input" type="range" min="0" max="5000" step="100" value="1000" />
+                <div class="range-ends"><span>0 ppm</span><span>5,000 ppm</span></div>
+                <p class="control-explain">Standard deviation of measured flux</p>
+              </div>
+            </div>
+            <div class="timeline">
+              <div class="timeline-title"><span>OBSERVATION TIME</span><span id="timeline-time">Day 1.20 / 20.00</span></div>
+              <div class="timeline-track"><button id="play-button" class="play-button" type="button" aria-label="Play observation"><span id="play-icon" aria-hidden="true">▶</span></button><input id="time-input" aria-label="Observation time, ten-minute samples" type="range" min="0" max="2880" step="1" value="173" /></div>
+              <div class="timeline-ends"><span>DAY 0</span><span>DAY 20</span></div>
+              <p class="timeline-hint">Scrub the full observation. Playback moves through about 23 minutes of data per second.</p>
+            </div>
+            <div class="settings-row" id="explore-seed"><label for="seed-input">Noise seed <span>(integer 0–4,294,967,295)</span></label><input id="seed-input" type="number" min="0" max="4294967295" step="1" value="42" inputmode="numeric" /><p id="seed-error" class="input-error" role="alert" hidden></p></div>
+            <section class="investigation-panel" id="investigation-panel" aria-labelledby="investigation-title" hidden>
+              <div class="investigation-heading"><p class="panel-kicker">03 / MAKE AN INFERENCE</p><h2 id="investigation-title">Your hypothesis</h2></div>
+              <p class="investigation-brief">Look for repeated dips. With an unobscured baseline of 1.0, depth fraction ≈ 1 − in-transit flux; radius ratio ≈ √depth fraction. For example, 2% is a fraction of 0.02. These relations assume the simplified transit model.</p>
+              <form id="hypothesis-form" novalidate>
+                <fieldset class="evidence-choice"><legend>What can you conclude from these measurements?</legend><label><input type="radio" name="evidence" value="estimate" checked /> I can estimate a candidate</label><label><input type="radio" name="evidence" value="insufficient" /> Insufficient evidence to estimate</label></fieldset>
+                <div class="estimate-fields" id="estimate-fields"><label>Estimated depth <span>(%, greater than 0 to 10)</span><input id="depth-input" type="number" min="0.0001" max="10" step="any" inputmode="decimal" placeholder="Enter depth (%)" /></label><label>Candidate period <span>(days, greater than 0 to 20)</span><input id="candidate-period-input" type="number" min="0.0001" max="20" step="any" inputmode="decimal" placeholder="Enter days" /></label><div class="inferred-radius"><span class="readout-label">INFERRED RADIUS RATIO</span><strong id="inferred-radius-value">—</strong><small>√(depth % / 100), dimensionless</small></div></div>
+                <p class="input-error" id="hypothesis-error" role="alert" hidden></p>
+                <button class="action-button" type="submit">Record hypothesis</button>
+              </form>
+              <div id="committed-state" class="commit-state" hidden><p class="commit-label">HYPOTHESIS RECORDED</p><p id="commit-summary"></p><div class="action-row"><button type="button" id="revise-button" class="secondary-button">Revise</button><button type="button" id="reveal-button" class="action-button">Reveal simulated system</button></div></div>
+              <div id="revealed-state" class="reveal-state" hidden><p class="commit-label">SIMULATED SYSTEM REVEALED</p><p id="reveal-summary"></p><div class="comparison-wrap"><table><caption>Hypothesis compared with synthetic truth</caption><thead><tr><th scope="col">Quantity</th><th scope="col">Your estimate</th><th scope="col">Synthetic truth</th><th scope="col">Absolute error</th></tr></thead><tbody id="comparison-body"></tbody></table></div><p class="reveal-note">This is the known generator of these synthetic measurements. A transit-like signal in real observations can have other explanations and would need additional validation.</p><p class="reveal-closing">You did not need to see the planet to infer its presence. You needed evidence, a model, and the willingness to question your conclusion.</p><button type="button" id="restart-button" class="secondary-button">Restart blind investigation</button></div>
+            </section>
+          </section>
+        </section>
+        <a class="mobile-jump back-jump" href="#observations">Back to observations ↑</a>
+        <p class="assumptions" id="assumptions">Synthetic educational model · One opaque planet · Circular edge-on orbit · Uniformly bright solar-like star · No limb darkening or stellar variability</p>
+      </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
